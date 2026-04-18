@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🌳 NPTEL Forest Management - Revision Quiz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, 'Segoe UI', 'Poppins', 'Roboto', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #e9f5e6 0%, #c8e6c9 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        /* main container */
+        .quiz-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 48px;
+            box-shadow: 0 25px 45px -12px rgba(0, 32, 0, 0.35);
+            overflow: hidden;
+            backdrop-filter: blur(2px);
+            transition: all 0.2s;
+        }
+
+        /* header */
+        .quiz-header {
+            background: #1e3a2f;
+            padding: 1.6rem 2rem;
+            color: white;
+            text-align: center;
+        }
+
+        .quiz-header h1 {
+            font-size: 1.9rem;
+            letter-spacing: -0.5px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .quiz-header p {
+            opacity: 0.85;
+            margin-top: 8px;
+            font-size: 1rem;
+        }
+
+        /* control panel */
+        .control-panel {
+            background: #fef9e8;
+            padding: 1.4rem 2rem;
+            border-bottom: 1px solid #d4e2d0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 20px;
+            justify-content: space-between;
+        }
+
+        .module-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 2;
+            min-width: 180px;
+        }
+
+        .module-selector label {
+            font-weight: 600;
+            color: #1e3a2f;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        select {
+            background: white;
+            border: 2px solid #cbdcc7;
+            padding: 12px 16px;
+            border-radius: 60px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #1e2a1c;
+            cursor: pointer;
+            transition: 0.2s;
+            outline: none;
+        }
+
+        select:focus {
+            border-color: #2b7a4b;
+            box-shadow: 0 0 0 3px rgba(43, 122, 75, 0.2);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            background: #2b7a4b;
+            color: white;
+            padding: 10px 28px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .btn-secondary {
+            background: #5f6c5b;
+        }
+
+        .btn-secondary:hover {
+            background: #3f4a3c;
+            transform: scale(0.97);
+        }
+
+        .btn:hover {
+            background: #1f5a3a;
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        /* quiz card */
+        .quiz-card {
+            padding: 2rem 2rem 2rem 2rem;
+        }
+
+        .progress-badge {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: #f0f5ed;
+            padding: 12px 20px;
+            border-radius: 80px;
+        }
+
+        .q-counter {
+            font-weight: 700;
+            background: #1e3a2f;
+            color: white;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+        }
+
+        .score-tag {
+            background: #ffedd5;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: 700;
+            color: #b45309;
+        }
+
+        .question-text {
+            font-size: 1.55rem;
+            font-weight: 600;
+            line-height: 1.3;
+            margin: 20px 0 28px 0;
+            color: #1c2e1a;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+
+        .option {
+            background: #fafef7;
+            border: 2px solid #ddebe0;
+            border-radius: 60px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .option:hover {
+            background: #eef6ea;
+            border-color: #8fbb7c;
+            transform: translateX(6px);
+        }
+
+        input[type="radio"] {
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid #558b2f;
+            border-radius: 50%;
+            margin: 0;
+            position: relative;
+            cursor: pointer;
+        }
+
+        input[type="radio"]:checked {
+            background-color: #2b7a4b;
+            border-color: #2b7a4b;
+            box-shadow: inset 0 0 0 4px white;
+        }
+
+        .option-text {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #2d3e2b;
+        }
+
+        .feedback {
+            background: #f1f9f0;
+            border-left: 8px solid #2b7a4b;
+            padding: 16px 22px;
+            border-radius: 28px;
+            margin: 20px 0;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .feedback.wrong {
+            border-left-color: #d9534f;
+            background: #fff5f5;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 18px;
+            justify-content: flex-end;
+            margin-top: 10px;
+        }
+
+        .result-area {
+            background: #e9f2e6;
+            border-radius: 36px;
+            padding: 24px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .restart-btn {
+            background: #4c6a3b;
+            margin-top: 12px;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.75rem;
+            padding: 18px;
+            color: #4f6b3e;
+            border-top: 1px solid #dde0d4;
+        }
+
+        @media (max-width: 650px) {
+            .quiz-card {
+                padding: 1.5rem;
+            }
+            .question-text {
+                font-size: 1.25rem;
+            }
+            .btn-group {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-container">
+    <div class="quiz-header">
+        <h1>🌲 NPTEL · Forests & their Management 🌿</h1>
+        <p>📚 Module-wise revision + Full syllabus challenge | 12 modules | 120+ MCQs</p>
+    </div>
+    <div class="control-panel">
+        <div class="module-selector">
+            <label>📖 SELECT QUIZ MODULE</label>
+            <select id="moduleSelect">
+                <option value="all">📌 ALL MODULES (Full Syllabus)</option>
+                <option value="module1">🌳 Module 1: Forest values & types</option>
+                <option value="module2">🔥 Module 2: Ecology, Silvics, Productivity</option>
+                <option value="module3">🌍 Module 3: Weathering & Soil</option>
+                <option value="module4">📏 Module 4: Forest Mensuration</option>
+                <option value="module5">🛰️ Module 5: LiDAR, Sampling & Surveying</option>
+                <option value="module6">🐅 Module 6: HIPPO, Fire, Wildlife</option>
+                <option value="module7">🌱 Module 7: Regeneration & Tending</option>
+                <option value="module8">✂️ Module 8: Silvicultural Systems</option>
+                <option value="module9">🪵 Module 9: Harvesting & Cruising</option>
+                <option value="module10">💧 Module 10: Nursery & Storage</option>
+                <option value="module11">🦚 Module 11: Conservation & Van Panchayats</option>
+                <option value="module12">🌿 Module 12: Ecology, Climax & Form Factor</option>
+            </select>
+        </div>
+        <div class="btn-group">
+            <button class="btn" id="startQuizBtn">🚀 Start / Restart Quiz</button>
+        </div>
+    </div>
+
+    <div class="quiz-card" id="quizContent">
+        <div class="progress-badge" id="progressArea">
+            <span class="q-counter" id="questionCounter">—</span>
+            <span class="score-tag" id="scoreDisplay">⭐ Score: 0</span>
+        </div>
+        <div id="dynamicQuizArea">
+            <div style="text-align: center; padding: 50px 20px;">
+                <span style="font-size: 2rem;">📘</span>
+                <p style="margin-top: 15px; font-size: 1.2rem; color: #2c5a2a;">Select a module and click "Start Quiz" to begin revision!</p>
+                <p style="color: #5e7a55;">✔️ Each question has 4 options · Immediate feedback + final score</p>
+            </div>
+        </div>
+    </div>
+    <footer>🌱 NPTEL exam revision tool · MCQ bank based on official assignments · All modules + full mock</footer>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // 1. BUILD COMPLETE QUESTION DATABASE (12 modules, 10 questions each)
+    // --------------------------------------------------------------
+    const MODULES = {};
+
+    // ========== MODULE 1 (Week 1) ==========
+    MODULES.module1 = [
+        { text: "Which of these is not a consumptive value?", options: ["timber", "firewood", "non-timber forest products", "education"], correct: "d" },
+        { text: "Tropical moist forests do not include", options: ["broadleaved forests", "wet evergreen forests", "semi-evergreen forests", "moist deciduous forests"], correct: "a" },
+        { text: "Montane sub-tropical forests do not include", options: ["broadleaved forests", "pine forests", "semi-evergreen forests", "dry evergreen forests"], correct: "c" },
+        { text: "According to the Supreme Court, the word forest must be understood according to its", options: ["biological meaning", "ecological meaning", "silvicultural meaning", "dictionary meaning"], correct: "d" },
+        { text: "Which of these is not a use value?", options: ["direct value", "indirect value", "option value", "existence value"], correct: "d" },
+        { text: "The value of leaving use and non-use values for offspring's or future generations is called", options: ["altruistic value", "bequest value", "existence value", "option value"], correct: "b" },
+        { text: "Which of these is not a non-use value?", options: ["direct value", "existence value", "altruistic value", "bequest value"], correct: "a" },
+        { text: "According to the Supreme Court, the term forest land includes", options: ["some area recorded as forest in the Government record according to ownership", "any area recorded as forest in the Government record according to ownership", "some area recorded as forest in the Government record irrespective of ownership", "any area recorded as forest in the Government record irrespective of ownership"], correct: "d" },
+        { text: "Which of these is not a forest type found in India?", options: ["Mediterranean dry", "Tropical dry", "Montane temperate", "Alpine"], correct: "a" },
+        { text: "The term 'forest' originates from", options: ["Latin foris meaning outside", "Greek foris meaning outside", "Latin foris meaning trees", "Greek foris meaning trees"], correct: "a" }
+    ];
+
+    // MODULE 2
+    MODULES.module2 = [
+        { text: "Which of these is abiotic factor?", options: ["vines", "trees", "reptiles", "water"], correct: "d" },
+        { text: "A climax caused by wildfires is an example of", options: ["climatic climax", "edaphic climax", "disclimax", "catastrophic climax"], correct: "d" },
+        { text: "The study of life history / general features of forest crops with respect to environmental factors is called", options: ["foresticulture", "monoculture", "silviculture", "silvics"], correct: "d" },
+        { text: "The art and science of cultivating forest crops is called", options: ["foresticulture", "monoculture", "silviculture", "silvics"], correct: "c" },
+        { text: "Which of these is not a characteristic of pioneer species", options: ["ability to grow on bare rocks", "ability to tolerate extreme temperatures", "large size", "short life span"], correct: "c" },
+        { text: "At compensation point,", options: ["photosynthesis = respiration", "photosynthesis > respiration", "photosynthesis < respiration", "none of these"], correct: "a" },
+        { text: "Net primary productivity is given by", options: ["APAR + LUE", "APAR X LUE", "APAR - LUE", "APAR ÷ LUE"], correct: "b" },
+        { text: "Lithosere is an example of", options: ["hydrosere", "xerosere", "psammosere", "halosere"], correct: "b" },
+        { text: "Practical application of scientific, technical and economic principles of forestry comes under which branch of forestry?", options: ["forest management", "forest economics", "forest mensuration", "forest protection"], correct: "a" },
+        { text: "In the context of plant nutrition, boron is", options: ["macronutrient", "micronutrient", "primary nutrient", "secondary nutrient"], correct: "b" }
+    ];
+
+    // MODULE 3
+    MODULES.module3 = [
+        { text: "Thermal stresses lead to", options: ["chemical weathering", "physical weathering", "biological weathering", "none of the above"], correct: "b" },
+        { text: "Cryofracturing is an example of", options: ["chemical weathering", "physical weathering", "biological weathering", "none of the above"], correct: "b" },
+        { text: "Carbonation is an example of", options: ["chemical weathering", "physical weathering", "biological weathering", "none of the above"], correct: "a" },
+        { text: "Khadar is a type of", options: ["black cotton soil", "alluvial soil", "saline soil", "red and yellow soil"], correct: "b" },
+        { text: "Self ploughing character is seen in", options: ["black cotton soil", "alluvial soil", "saline soil", "red and yellow soil"], correct: "a" },
+        { text: "In soil profile, C refers to", options: ["organic surface layer", "topsoil layer", "subsoil layer", "substratum layer"], correct: "d" },
+        { text: "Soil formation is dependent upon", options: ["vegetation", "time", "climate", "all of the above"], correct: "d" },
+        { text: "Regur is a term for", options: ["black cotton soil", "alluvial soil", "saline soil", "red and yellow soil"], correct: "a" },
+        { text: "Mechanical action of ocean waves is an example of", options: ["chemical weathering", "physical weathering", "biological weathering", "none of the above"], correct: "b" },
+        { text: "Bangar is a type of", options: ["black cotton soil", "alluvial soil", "saline soil", "red and yellow soil"], correct: "b" }
+    ];
+
+    // MODULE 4 (Mensuration)
+    MODULES.module4 = [
+        { text: "For false form factor, the reference for the base of the cylinder is", options: ["base of the tree", "breast height", "10% of tree height", "20% of tree height"], correct: "b" },
+        { text: "In India, the breast height is considered to be", options: ["1.37 m", "1.47 m", "1.57 m", "2.47 m"], correct: "a" },
+        { text: "3 trees are located in a sample plot of 15 m × 15 m. Their dbh are: 25 cm, 30 cm, 35 cm. Find stand basal area in sq m per Ha.", options: ["9.6", "14.6", "21.6", "27.6"], correct: "a" },
+        { text: "Measurement of height based on similar triangles comes under:", options: ["similar measurement", "dissimilar measurement", "direct measurement", "indirect measurement"], correct: "d" },
+        { text: "In a triangle, angle between base and hypotenuse θ = 60° and hypotenuse c = 2 cm. Find length of base b.", options: ["0.33", "0.5", "0.75", "1"], correct: "d" },
+        { text: "A tree has dbh of 25 cm. Find its basal area in sq m.", options: [".049", ".096", ".149", ".195"], correct: "a" },
+        { text: "For normal form factor, the reference for the base of the cylinder is", options: ["base of the tree", "breast height", "10% of tree height", "20% of tree height"], correct: "c" },
+        { text: "A tree has dbh of 35 cm. Find its basal area in sq m.", options: [".049", ".096", ".149", ".195"], correct: "b" },
+        { text: "Diameter over bark (dob), diameter under bark (dub) and bark thickness (tb) are related as:", options: ["dob = dub + tb", "dob = dub - tb", "dob = dub + 2 × tb", "dob = dub - 2 × tb"], correct: "c" },
+        { text: "Consider a stand of eucalyptus trees that are on average 30 cm in diameter and spaced on a regular 3 m grid. Find the spacing factor.", options: ["5", "10", "15", "data insufficient"], correct: "b" }
+    ];
+
+    // MODULE 5
+    MODULES.module5 = [
+        { text: "The time of flight for LiDAR is 0.00001 sec. Find the distance of the object from the instrument.", options: ["500 m", "1000 m", "1500 m", "2000 m"], correct: "c" },
+        { text: "A sampling procedure such that each possible combination has same chance of being selected is", options: ["Simple random sampling", "Systematic sampling", "Stratified sampling", "Multistage sampling"], correct: "a" },
+        { text: "'This sampling employs a simple rule of selecting every kth unit starting with random start' refers to", options: ["Simple random sampling", "Systematic sampling", "Stratified sampling", "Multistage sampling"], correct: "b" },
+        { text: "A list of sampling units is called a", options: ["frame", "window", "sample", "population"], correct: "a" },
+        { text: "___ is how close the measured values are to the correct value.", options: ["Accuracy", "Precision", "Bias", "Variance"], correct: "a" },
+        { text: "Bathymetric LiDAR uses", options: ["far infrared light", "near infrared light", "orange light", "green light"], correct: "d" },
+        { text: "___ is how close the measured values are to each other.", options: ["Accuracy", "Precision", "Bias", "Variance"], correct: "b" },
+        { text: "IMU stands for", options: ["Imperial metering unit", "Inertial metering unit", "Imperial measurement unit", "Inertial measurement unit"], correct: "d" },
+        { text: "The frequency of flyovers is an indicator of", options: ["spatial resolution", "temporal resolution", "spectral resolution", "radiometric resolution"], correct: "b" },
+        { text: "Which of these is correct?", options: ["Plane surveying takes into account the true shape of Earth (smaller areas)", "Plane surveying for larger areas", "Geodetic surveying for smaller areas", "Geodetic surveying takes into account true shape (>250 sq km)"], correct: "d" }
+    ];
+
+    // MODULE 6
+    MODULES.module6 = [
+        { text: "The acronym HIPPO does not include", options: ["habitat loss", "habitat enhancement", "over-harvesting", "human over-population"], correct: "b" },
+        { text: "A scientist uses a trap to capture a monkey. Wildlife Protection Act 1972:", options: ["trap is weapon and capturing is hunting", "trap not weapon, capturing hunting", "trap weapon, capturing not hunting", "trap not weapon, capturing not hunting"], correct: "a" },
+        { text: "Which of these is a deterministic factor?", options: ["environmental variation", "forest fire", "death rate", "diseases"], correct: "c" },
+        { text: "The acronym HIPPO does not include", options: ["habitat loss", "invasive species", "pollination", "pollution"], correct: "c" },
+        { text: "In the formula I = P × A × T, T refers to", options: ["transference", "time", "technology", "none of the above"], correct: "c" },
+        { text: "Invasive climbers increase the probability of which fire type?", options: ["ground fire", "surface fire", "ladder fire", "firestorm"], correct: "c" },
+        { text: "Which of these is a stochastic factor?", options: ["birth rate", "death rate", "population structure", "forest fire"], correct: "d" },
+        { text: "Which of these forms the fire triangle?", options: ["fire, air, heat", "fire, oxygen, wood", "fuel, air, wood", "fuel, oxygen, heat"], correct: "d" },
+        { text: "In formula I = P × A × T, P refers to", options: ["professional pressure", "pollution pressure", "population pressure", "none of the above"], correct: "c" },
+        { text: "Veterinarian uses immobilising gun to capture deer. Wildlife Protection Act:", options: ["gun is weapon, capturing hunting", "gun not weapon, capturing hunting", "weapon, capturing not hunting", "not weapon, not hunting"], correct: "a" }
+    ];
+
+    // MODULE 7
+    MODULES.module7 = [
+        { text: "The natural movement of seeds away from parent plant is called", options: ["translocation", "migration", "dispersal", "drifting"], correct: "c" },
+        { text: "Which of these is not advantage of clear felling system", options: ["Simple operations", "Uniform crop", "Increases soil erosion and landslides", "Mimics natural processes"], correct: "c" },
+        { text: "Ring weeding is primarily a feature of", options: ["natural regeneration", "assisted natural regeneration", "artificial regeneration by direct sowing", "artificial regeneration by planting seedlings"], correct: "b" },
+        { text: "Average age at which a tree is considered mature for felling is called", options: ["crop age", "felling age", "rotation age", "maturity age"], correct: "c" },
+        { text: "Which of these is not a feature of natural regeneration", options: ["low cost", "less machinery", "preservation of genetic variability", "good control over genetic improvement"], correct: "d" },
+        { text: "Tending is done during", options: ["early stage", "middle stage", "late stage", "any stage"], correct: "d" },
+        { text: "Correct sequence of a silvicultural system?", options: ["Tending -> Regeneration -> Harvesting", "Harvesting -> Tending -> Regeneration", "Harvesting -> Regeneration -> Tending", "Regeneration -> Harvesting -> Tending"], correct: "c" },
+        { text: "Taungya regeneration is", options: ["natural regeneration", "artificial regeneration with villagers", "artificial with nomadic tribes", "artificial with hunters"], correct: "b" },
+        { text: "Site clear-cut. Which method cannot be used in short time-frame?", options: ["natural regeneration", "direct sowing", "planting seedlings", "transplanting trees"], correct: "a" },
+        { text: "Which is not a feature of natural regeneration", options: ["seed consumption by insects", "little control over spacing", "long time to regenerate", "high requirement of heavy machinery"], correct: "d" }
+    ];
+
+    // MODULE 8
+    MODULES.module8 = [
+        { text: "In group shelterwood system, the regeneration area is increased", options: ["centrifugally around gaps", "centripetally around gaps", "parallel to gaps", "perpendicular to gaps"], correct: "a" },
+        { text: "Correct sequence for shelterwood system", options: ["Preparatory -> Secondary -> Seedling -> Final", "Preparatory -> Seedling -> Secondary -> Final", "Preparatory -> Secondary -> Seeding -> Final", "Preparatory -> Seeding -> Secondary -> Final"], correct: "d" },
+        { text: "Shelterwood system results in", options: ["even aged stand with natural aesthetics", "even aged with artificial", "uneven aged natural", "uneven aged artificial"], correct: "a" },
+        { text: "Catchment areas are best suited for", options: ["clear felling", "selection system", "uniform shelterwood", "group shelterwood"], correct: "b" },
+        { text: "Trees not putting increment are removed during", options: ["preparatory felling", "seeding felling", "secondary felling", "final felling"], correct: "a" },
+        { text: "Felling made to open canopy for regenerated crop is", options: ["preparatory felling", "seeding felling", "secondary felling", "final felling"], correct: "c" },
+        { text: "For rotation age 120 years, PB-III would have crop age", options: ["0-30", "30-60", "60-90", "90-120"], correct: "b" },
+        { text: "Clear felling system is not used for", options: ["light demanding species", "shade bearer species", "plain areas", "plateau areas"], correct: "b" },
+        { text: "Close to nature forestry is a feature of", options: ["clear felling", "selection system", "uniform shelterwood", "group shelterwood"], correct: "b" },
+        { text: "Inverse-J shaped number-diameter curves are seen in", options: ["clear felling", "selection system", "uniform shelterwood", "group shelterwood"], correct: "b" }
+    ];
+
+    // MODULE 9
+    MODULES.module9 = [
+        { text: "Careful selection of trees for harvesting based on prescription is known as", options: ["surveying", "cruising", "marking", "logging"], correct: "c" },
+        { text: "Moving of logs from forest to landing area is known as", options: ["marking", "bucking", "skidding", "delimbing"], correct: "c" },
+        { text: "Net growth in initial volume is given by", options: ["V2-V1", "V2-V1+H-I", "V2-V1+H-I+M", "V2-V1+H-I-M"], correct: "b" },
+        { text: "Surveying timberlands to estimate volumes is known as", options: ["surveying", "cruising", "marking", "logging"], correct: "b" },
+        { text: "Which gives greatest accuracy in constructing face cuts", options: ["conventional face", "humboldt face", "open face", "all of these"], correct: "a" },
+        { text: "Trees to be retained are shown in ___ marking colour", options: ["yellow", "blue", "red", "white"], correct: "b" },
+        { text: "Cutting of timber into logs is known as", options: ["marking", "bucking", "skidding", "delimbing"], correct: "b" },
+        { text: "Research plots are shown in ___ marking colour", options: ["yellow", "blue", "red", "white"], correct: "d" },
+        { text: "Trees on boundary are shown in ___ marking colour", options: ["yellow", "blue", "red", "white"], correct: "c" },
+        { text: "Which gives greatest saving of lumber", options: ["conventional face", "humboldt face", "open face", "all of these"], correct: "b" }
+    ];
+
+    // MODULE 10
+    MODULES.module10 = [
+        { text: "Which of these is a good storage condition", options: ["high moisture, high temp", "high moisture, low temp", "low moisture, high temp", "low moisture, low temp"], correct: "d" },
+        { text: "Agave is used for", options: ["barbed wire fencing", "live fencing", "chain link fencing", "stone wall fencing"], correct: "b" },
+        { text: "Which of these conserves moisture", options: ["sunken bed", "raised bed", "flat bed", "all of these"], correct: "a" },
+        { text: "Shell cracking of seeds is used for which species", options: ["amla", "mango", "ber", "teak"], correct: "c" },
+        { text: "Which is not a lab method to determine best days for seed collection", options: ["maximum dry weight", "colour of fruits", "moisture content", "chemical analysis of fat"], correct: "b" },
+        { text: "Which characterises a refractory site", options: ["soil depth < 10 cm", "10-30 cm", ">30 cm", "none"], correct: "a" },
+        { text: "Which prevents water logging", options: ["sunken bed", "raised bed", "flat bed", "all"], correct: "b" },
+        { text: "Wet and dry treatment of seeds is used for which species", options: ["amla", "mango", "ber", "teak"], correct: "d" },
+        { text: "Choice of spacing is dependent upon", options: ["objective of plantation", "site-species matching", "growth rate", "all of these"], correct: "d" },
+        { text: "Number of seeds in sample that germinate upto peak period expressed as % is definition of", options: ["germination number", "germination percentage", "germination energy", "germination power"], correct: "c" }
+    ];
+
+    // MODULE 11 (from extra set)
+    MODULES.module11 = [
+        { text: "Zoo is an example of", options: ["in-situ conservation", "ex-situ conservation", "in-situ preservation", "ex-situ preservation"], correct: "b" },
+        { text: "Captive breeding is an example of", options: ["in-situ conservation", "ex-situ conservation", "in-situ preservation", "ex-situ preservation"], correct: "b" },
+        { text: "Elephant can be called as", options: ["umbrella species", "keystone species", "flagship species", "all of the above"], correct: "d" },
+        { text: "Sustainable harvest of resources falls under:", options: ["conservation", "preservation", "environmentalism", "none"], correct: "a" },
+        { text: "Which is not a forest classification as per 1894 Forest Policy:", options: ["protection forest", "production forest", "minor forest", "major forest"], correct: "d" },
+        { text: "Tiger can be called as", options: ["umbrella species", "keystone species", "flagship species", "all of the above"], correct: "d" },
+        { text: "Planting along canal banks is a part of", options: ["farm forestry", "community forestry", "extension forestry", "agroforestry"], correct: "c" },
+        { text: "In 1931, Van Panchayats were constituted in areas that are now in", options: ["Tamil Nadu", "Madhya Pradesh", "West Bengal", "Uttarakhand"], correct: "d" },
+        { text: "People come to Sessa orchid sanctuary to witness orchids, classified as", options: ["umbrella species", "keystone species", "flagship species", "extinct species"], correct: "c" },
+        { text: "Fig tree bears fruits in lean times, it is a good example of", options: ["least concern species", "keystone species", "flagship species", "extinct species"], correct: "b" }
+    ];
+
+    // MODULE 12
+    MODULES.module12 = [
+        { text: "Climax near Tindni village controlled by cattle disturbance is", options: ["climatic climax", "edaphic climax", "disclimax", "catastrophic climax"], correct: "c" },
+        { text: "Science of relationships between organisms and environments", options: ["conservation", "preservation", "environmentalism", "ecology"], correct: "d" },
+        { text: "'Allowing places and creatures to exist without significant human interference' defines", options: ["conservation", "preservation", "environmentalism", "all"], correct: "b" },
+        { text: "For absolute form factor, reference for base of cylinder is", options: ["base of tree", "breast height", "10% of tree height", "20% of tree height"], correct: "a" },
+        { text: "Which has highest organic matter content?", options: ["peaty soil", "alluvial soil", "saline soil", "red and yellow soil"], correct: "a" },
+        { text: "For tree dbh=45.6cm, height 27m, volume 1.78 cum, artificial form factor is", options: ["0.1", "0.2", "0.3", "0.4"], correct: "d" },
+        { text: "'Plant community predominantly comprised of trees, usually with closed canopy' is", options: ["silvicultural definition", "FAO definition", "legal definition", "ecological definition"], correct: "d" },
+        { text: "Laterite soil derived from Latin 'later' meaning", options: ["red", "brick", "fertile", "infertile"], correct: "b" },
+        { text: "Correct statement about non-circular cross-section and girth tape", options: ["girth tape over-estimates", "under-estimates", "correctly estimates", "none"], correct: "a" },
+        { text: "Vertical arrangement of soil horizons is called", options: ["soil texture", "soil structure", "soil profile", "soil science"], correct: "c" }
+    ];
+
+    // helper: get quiz array by module id or 'all'
+    function getQuestions(moduleId) {
+        if (moduleId === 'all') {
+            return [
+                ...MODULES.module1, ...MODULES.module2, ...MODULES.module3, ...MODULES.module4,
+                ...MODULES.module5, ...MODULES.module6, ...MODULES.module7, ...MODULES.module8,
+                ...MODULES.module9, ...MODULES.module10, ...MODULES.module11, ...MODULES.module12
+            ];
+        }
+        return MODULES[moduleId] || [];
+    }
+
+    // ----- QUIZ STATE -----
+    let currentQuestions = [];
+    let currentIndex = 0;
+    let userScore = 0;
+    let answered = false;
+    let selectedModuleValue = "all";
+    let currentUserAnswer = null;
+    let quizActive = false;
+
+    const moduleSelect = document.getElementById("moduleSelect");
+    const startBtn = document.getElementById("startQuizBtn");
+    const dynamicArea = document.getElementById("dynamicQuizArea");
+    const progressCounter = document.getElementById("questionCounter");
+    const scoreSpan = document.getElementById("scoreDisplay");
+
+    function renderQuizInterface() {
+        if (!quizActive || currentQuestions.length === 0) {
+            dynamicArea.innerHTML = `<div style="text-align: center; padding: 50px 20px;">
+                <span style="font-size: 2rem;">📘</span>
+                <p style="margin-top: 15px; font-size: 1.2rem; color: #2c5a2a;">Select a module and click "Start Quiz" to begin revision!</p>
+                <p style="color: #5e7a55;">✔️ Each question has 4 options · Immediate feedback + final score</p>
+            </div>`;
+            progressCounter.innerText = "—";
+            return;
+        }
+
+        const q = currentQuestions[currentIndex];
+        const total = currentQuestions.length;
+        progressCounter.innerText = `📌 Q${currentIndex+1}/${total}`;
+        scoreSpan.innerText = `⭐ Score: ${userScore}`;
+
+        let optionsHtml = "";
+        const letters = ["a", "b", "c", "d"];
+        q.options.forEach((opt, idx) => {
+            const letter = letters[idx];
+            optionsHtml += `
+                <div class="option" data-opt-letter="${letter}">
+                    <input type="radio" name="mcq" value="${letter}" id="opt_${letter}" ${currentUserAnswer === letter ? 'checked' : ''}>
+                    <label for="opt_${letter}" class="option-text"><strong>${letter.toUpperCase()}.</strong> ${opt}</label>
+                </div>
+            `;
+        });
+
+        let feedbackHtml = "";
+        if (answered) {
+            const isCorrect = (currentUserAnswer === q.correct);
+            const correctLetter = q.correct.toUpperCase();
+            const correctText = q.options[letters.indexOf(q.correct)];
+            feedbackHtml = `<div class="feedback ${isCorrect ? '' : 'wrong'}">
+                ${isCorrect ? '✅ Correct! Great job.' : `❌ Incorrect. Correct answer: <strong>${correctLetter}. ${correctText}</strong>`}
+            </div>`;
+        }
+
+        const nextDisabled = !answered ? "disabled" : "";
+        const nextBtnHtml = `<button class="btn" id="nextQuestionBtn" ${nextDisabled}>➡️ Next Question</button>`;
+
+        dynamicArea.innerHTML = `
+            <div class="question-text">${q.text}</div>
+            <div class="options-list" id="optionsList">${optionsHtml}</div>
+            ${feedbackHtml}
+            <div class="action-buttons">
+                <button class="btn btn-secondary" id="submitAnswerBtn">📝 Submit Answer</button>
+                ${nextBtnHtml}
+            </div>
+        `;
+
+        // attach events
+        document.querySelectorAll('.option').forEach(optDiv => {
+            optDiv.addEventListener('click', (e) => {
+                if (answered) return;
+                const radio = optDiv.querySelector('input[type="radio"]');
+                if (radio) radio.checked = true;
+                const val = radio.value;
+                currentUserAnswer = val;
+                renderQuizInterface(); // re-render to reflect checked radio
+            });
+        });
+        document.getElementById("submitAnswerBtn")?.addEventListener("click", () => {
+            if (answered) return;
+            if (!currentUserAnswer) {
+                alert("Please select an answer!");
+                return;
+            }
+            const qObj = currentQuestions[currentIndex];
+            if (currentUserAnswer === qObj.correct) userScore++;
+            answered = true;
+            renderQuizInterface();
+        });
+        document.getElementById("nextQuestionBtn")?.addEventListener("click", () => {
+            if (!answered) return;
+            if (currentIndex + 1 < currentQuestions.length) {
+                currentIndex++;
+                answered = false;
+                currentUserAnswer = null;
+                renderQuizInterface();
+            } else {
+                // Quiz finished
+                const totalQ = currentQuestions.length;
+                dynamicArea.innerHTML = `<div class="result-area">
+                    <h2>🏆 Quiz Completed!</h2>
+                    <p style="font-size: 1.8rem; font-weight: bold;">${userScore} / ${totalQ}</p>
+                    <p>${((userScore/totalQ)*100).toFixed(1)}% score</p>
+                    <button class="btn restart-btn" id="restartAfterFinishBtn">🔄 Restart this Quiz</button>
+                </div>`;
+                document.getElementById("restartAfterFinishBtn")?.addEventListener("click", () => startQuizWithModule(selectedModuleValue));
+                quizActive = false;
+                progressCounter.innerText = "🏁";
+            }
+        });
+    }
+
+    function startQuizWithModule(moduleId) {
+        selectedModuleValue = moduleId;
+        currentQuestions = getQuestions(moduleId);
+        if (currentQuestions.length === 0) {
+            dynamicArea.innerHTML = `<div style="padding: 2rem; text-align:center;">⚠️ No questions for this module.</div>`;
+            quizActive = false;
+            return;
+        }
+        currentIndex = 0;
+        userScore = 0;
+        answered = false;
+        currentUserAnswer = null;
+        quizActive = true;
+        renderQuizInterface();
+    }
+
+    startBtn.addEventListener("click", () => {
+        const selected = moduleSelect.value;
+        startQuizWithModule(selected);
+    });
+</script>
+</body>
+</html>
